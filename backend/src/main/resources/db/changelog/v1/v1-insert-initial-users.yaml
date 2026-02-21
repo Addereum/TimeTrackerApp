@@ -1,0 +1,112 @@
+# Version 1.0.2: Insert initial users for testing
+# NOTE: Passwords are BCrypt encoded - default password is "password"
+
+databaseChangeLog:
+  - changeSet:
+      id: 1.0.2
+      author: addereum
+      description: Insert initial test users
+      context: dev  # This will only run in development context
+      changes:
+        # Insert admin user
+        - insert:
+            tableName: users
+            columns:
+              - column:
+                  name: username
+                  value: "admin"
+              - column:
+                  name: password
+                  value: "$2a$12$9OMm.dCi.h8Cs5r5UDebG.cCCFXfk/tXlTlgeTKN4.wI6S4oW/vUa"  # "fantafantafantafanta"
+              - column:
+                  name: email
+                  value: "admin@timetracker.com"
+              - column:
+                  name: first_name
+                  value: "Admin"
+              - column:
+                  name: last_name
+                  value: "User"
+              - column:
+                  name: enabled
+                  valueBoolean: true
+
+        # Insert chef user
+        - insert:
+            tableName: users
+            columns:
+              - column:
+                  name: username
+                  value: "chef"
+              - column:
+                  name: password
+                  value: "$2a$12$9OMm.dCi.h8Cs5r5UDebG.cCCFXfk/tXlTlgeTKN4.wI6S4oW/vUa"
+              - column:
+                  name: email
+                  value: "chef@timetracker.com"
+              - column:
+                  name: first_name
+                  value: "Chef"
+              - column:
+                  name: last_name
+                  value: "User"
+              - column:
+                  name: enabled
+                  valueBoolean: true
+
+        # Insert mitarbeiter user
+        - insert:
+            tableName: users
+            columns:
+              - column:
+                  name: username
+                  value: "mitarbeiter"
+              - column:
+                  name: password
+                  value: "$2a$12$9OMm.dCi.h8Cs5r5UDebG.cCCFXfk/tXlTlgeTKN4.wI6S4oW/vUa"
+              - column:
+                  name: email
+                  value: "mitarbeiter@timetracker.com"
+              - column:
+                  name: first_name
+                  value: "Mitarbeiter"
+              - column:
+                  name: last_name
+                  value: "User"
+              - column:
+                  name: enabled
+                  valueBoolean: true
+
+        # Assign roles to users
+        # Admin gets ADMIN role
+        - insert:
+            tableName: user_roles
+            columns:
+              - column:
+                  name: user_id
+                  valueComputed: "(SELECT id FROM users WHERE username='admin')"
+              - column:
+                  name: role_id
+                  valueComputed: "(SELECT id FROM roles WHERE name='ADMIN')"
+
+        # Chef gets CHEF role
+        - insert:
+            tableName: user_roles
+            columns:
+              - column:
+                  name: user_id
+                  valueComputed: "(SELECT id FROM users WHERE username='chef')"
+              - column:
+                  name: role_id
+                  valueComputed: "(SELECT id FROM roles WHERE name='CHEF')"
+
+        # Mitarbeiter gets MITARBEITER role
+        - insert:
+            tableName: user_roles
+            columns:
+              - column:
+                  name: user_id
+                  valueComputed: "(SELECT id FROM users WHERE username='mitarbeiter')"
+              - column:
+                  name: role_id
+                  valueComputed: "(SELECT id FROM roles WHERE name='MITARBEITER')"

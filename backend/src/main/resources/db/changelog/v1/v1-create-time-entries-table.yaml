@@ -1,0 +1,71 @@
+# Version 1.0.1: Create time_entries table
+# This migration creates the table for tracking work hours
+
+databaseChangeLog:
+  - changeSet:
+      id: 1.0.1
+      author: addereum
+      description: Create time_entries table
+      changes:
+        - createTable:
+            tableName: time_entries
+            remarks: Stores time tracking entries for users
+            columns:
+              - column:
+                  name: id
+                  type: BIGINT
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+                  remarks: Primary key, auto-generated
+              - column:
+                  name: user_id
+                  type: BIGINT
+                  constraints:
+                    nullable: false
+                    foreignKeyName: fk_time_entries_users
+                    references: users(id)
+                  remarks: Reference to the user who owns this entry
+              - column:
+                  name: description
+                  type: VARCHAR(500)
+                  remarks: Description of the work/task
+              - column:
+                  name: start_time
+                  type: TIMESTAMP
+                  constraints:
+                    nullable: false
+                  remarks: When work started
+              - column:
+                  name: end_time
+                  type: TIMESTAMP
+                  remarks: When work ended (null if still active)
+              - column:
+                  name: duration_minutes
+                  type: INT
+                  remarks: Calculated duration in minutes
+              - column:
+                  name: created_at
+                  type: TIMESTAMP
+                  defaultValueComputed: CURRENT_TIMESTAMP
+                  remarks: Timestamp when record was created
+              - column:
+                  name: updated_at
+                  type: TIMESTAMP
+                  remarks: Timestamp when record was last updated
+
+        # Add index for faster queries
+        - createIndex:
+            tableName: time_entries
+            indexName: idx_time_entries_user_id
+            columns:
+              - column:
+                  name: user_id
+
+        - createIndex:
+            tableName: time_entries
+            indexName: idx_time_entries_start_time
+            columns:
+              - column:
+                  name: start_time
